@@ -8,6 +8,7 @@ Local-first universal document reader and editor. Runs entirely in the browser w
 - Read, edit, and split views with auto-save
 - Six structural themes: Minimalist Dark, Maximalist Studio, Monochrome E-Ink, Kindle Paper, Glassmorphic, Retro Terminal
 - Command palette (`Ctrl/Cmd+K`), file library, find/replace, export/convert
+- Android APK build via Capacitor
 
 ## Run
 
@@ -22,3 +23,16 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Android APK
+
+Requires JDK 21 and an Android SDK with platform 36.
+
+```bash
+npm install
+npm run android:sync
+cd android
+./gradlew assembleRelease
+```
+
+The unsigned release APK is written to `android/app/build/outputs/apk/release/`. Sign it before distributing. GitHub Releases attach a signed sideload APK.
