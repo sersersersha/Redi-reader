@@ -1,0 +1,70 @@
+import type { AppSettings, AppState, UiState } from '../types'
+
+export const defaultSettings: AppSettings = {
+  theme: 'minimal',
+  fontSize: 18,
+  lineHeight: 1.7,
+  fontFamily: 'sans',
+  lineSpacing: 'medium',
+  margin: 'medium',
+  justify: false,
+  wrap: true,
+  columnWidth: 70,
+  zoom: 100,
+  lastMode: 'read',
+  einkInvert: false,
+  einkFlash: true,
+  paperTone: 'warm',
+  glassPreset: 'twilight',
+  termColor: 'green',
+  termCrt: true,
+  kindleHintSeen: false,
+}
+
+export const defaultUi: UiState = {
+  commandOpen: false,
+  libraryOpen: false,
+  themeOpen: false,
+  exportOpen: false,
+  typeOpen: false,
+  newOpen: false,
+  outlineOpen: false,
+  statsOpen: false,
+  tabsOpen: false,
+  moreOpen: false,
+  inspectorOpen: false,
+  leftDockOpen: true,
+  rightDockOpen: true,
+  dropActive: false,
+  largeFilePrompt: null,
+  confirmDeleteId: null,
+  scratchpad: '',
+  mobilePane: 'document',
+  showRawSource: false,
+  pdfContinuous: false,
+  find: {
+    open: false,
+    query: '',
+    replace: '',
+    caseSensitive: false,
+    matchIndex: 0,
+    matchCount: 0,
+  },
+}
+
+export function emptyState(): AppState {
+  return {
+    ready: false,
+    documents: [],
+    contents: {},
+    tabs: [],
+    activeId: null,
+    mode: 'read',
+    settings: defaultSettings,
+    ui: defaultUi,
+    history: {},
+    saveState: 'saved',
+    toasts: [],
+    recentIds: [],
+  }
+}
